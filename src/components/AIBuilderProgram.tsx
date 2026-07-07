@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { Brain, Bot, Zap, Building2, Rocket, ArrowRight } from 'lucide-react';
+import { Cpu, Bot, Target, Server, Rocket, ArrowRight } from 'lucide-react';
+
 
 function useFadeUp(ref: React.RefObject<Element>) {
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -16,44 +18,48 @@ function useFadeUp(ref: React.RefObject<Element>) {
 
 const modules = [
   {
-    icon: Brain,
+    icon: Cpu,
     title: 'AI Foundations & Prompt Engineering',
     desc: 'Build a strong understanding of modern AI systems and how to use them effectively.',
-    bg: '#eff6ff',
+    bg: '#eef6ff',
     iconColor: '#2563eb',
-    span: 'col-span-1',
+    cols: 'sm:col-span-1 md:col-span-4',
   },
   {
     icon: Bot,
+
     title: 'AI Agents & Automation',
     desc: 'Learn to create intelligent workflows, assistants, and automated business processes.',
-    bg: '#f0f9ff',
-    iconColor: '#0284c7',
-    span: 'col-span-1',
-  },
-  {
-    icon: Building2,
-    title: 'Claude & Enterprise AI',
-    desc: 'Understand how organizations leverage AI to improve productivity, decision-making, and innovation.',
-    bg: '#eef2ff',
-    iconColor: '#4338ca',
-    span: 'col-span-1 md:col-span-2',
+    bg: '#eff7ff',
+    iconColor: '#2563eb',
+    cols: 'sm:col-span-1 md:col-span-4',
+    cta: true,
   },
   {
     icon: Rocket,
     title: 'Real-World Projects',
-    desc: 'Apply your knowledge by building practical solutions that showcase your skills to employers and clients.',
-    bg: '#f0fdf4',
+    desc: 'Build practical solutions that demonstrate your skills to employers and clients.',
+    bg: '#f0fdf7',
     iconColor: '#059669',
-    span: 'col-span-1',
+    cols: 'sm:col-span-1 md:col-span-4',
+    cta: true,
   },
   {
-    icon: Zap,
+    icon: Server,
+    title: 'Claude & Enterprise AI',
+    desc: 'Understand how organizations leverage AI to improve productivity, decision-making, and innovation.',
+    bg: '#f3f0ff',
+    iconColor: '#4338ca',
+    cols: 'sm:col-span-2 md:col-span-8',
+    cta: true,
+  },
+  {
+    icon: Target,
     title: 'Future-Ready Skills',
-    desc: 'Develop the complete skill set that leading AI companies, startups, and enterprises are actively hiring for.',
-    bg: '#fffbeb',
-    iconColor: '#d97706',
-    span: 'col-span-1',
+    desc: 'Develop the skills leading AI teams, startups, and enterprises are actively hiring for.',
+    bg: '#fff7e4',
+    iconColor: '#c2410c',
+    cols: 'sm:col-span-2 md:col-span-4',
   },
 ];
 
@@ -114,21 +120,32 @@ export default function AIBuilderProgram() {
         {/* Bento grid */}
         <div ref={modulesRef} className="fade-up mb-20">
           <h3 className="text-sm font-bold uppercase tracking-widest text-[#6b7280] mb-8">What You'll Learn</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-6">
             {modules.map((m, i) => (
               <div
                 key={m.title}
-                className={`card-hover rounded-2xl p-7 border border-white/80 ${m.span}`}
-                style={{ background: m.bg, transitionDelay: `${i * 0.1}s` }}
+                className={`${m.cols} group card-hover h-full rounded-[24px] border border-transparent bg-white/90 p-8 shadow-sm transition-all duration-200 ease-out`}
+                style={{ background: m.bg, transitionDelay: `${i * 0.05}s` }}
               >
-                <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"
-                  style={{ background: `${m.iconColor}18` }}
-                >
-                  <m.icon size={20} color={m.iconColor} />
+                <div className="flex h-full flex-col justify-between">
+                  <div>
+                    <div
+                      className="mb-6 flex h-12 w-12 items-center justify-center rounded-[20px] transition-all duration-200 group-hover:scale-[1.04]"
+                      style={{ background: `${m.iconColor}18` }}
+                    >
+                      <m.icon size={22} color={m.iconColor} className="transition-transform duration-200 group-hover:-rotate-6" />
+                    </div>
+                    <h4 className="text-base font-semibold text-[#0b0b0b] mb-3">{m.title}</h4>
+                    <p className="text-sm leading-6 text-[#475569]">{m.desc}</p>
+                  </div>
+
+                  {m.cta ? (
+                    <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-[#2563eb]">
+                      Learn more
+                      <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
+                    </div>
+                  ) : null}
                 </div>
-                <h4 className="text-base font-bold text-[#0a0a0a] mb-2">{m.title}</h4>
-                <p className="text-sm text-[#4b5563] leading-relaxed">{m.desc}</p>
               </div>
             ))}
           </div>
@@ -168,7 +185,7 @@ export default function AIBuilderProgram() {
                 <strong className="text-[#0a0a0a]"> Become one of them.</strong>
               </p>
               <a
-                href="#contact"
+                href="/ai-builder-program"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-[#2563eb] text-white font-semibold text-sm rounded-[14px] hover:bg-[#1d4ed8] transition-all duration-200 shadow-sm hover:shadow-lg hover:shadow-blue-200"
               >
                 Explore Program

@@ -1,7 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 const LOGO = '/AIMantraas_side_by_side_transparent.png';
+
+function scrollToTopSmooth() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 const navLinks = [
   { label: 'Programs', href: '#programs' },
@@ -12,6 +17,16 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleLogoHome = () => {
+    if (location.pathname === '/') {
+      scrollToTopSmooth();
+      return;
+    }
+    navigate('/');
+  };
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -30,7 +45,21 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between py-2 lg:py-2">
           {/* Logo */}
-          <a href="#" className="flex-shrink-0">
+          <a
+            href="/"
+            className="flex-shrink-0 cursor-pointer transition-transform duration-200 ease-out hover:scale-[1.02] hover:shadow-[0_0_14px_rgba(37,99,235,0.35)]"
+            aria-label="Go to AIMantraas Home"
+            onClick={(e) => {
+              e.preventDefault();
+              handleLogoHome();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleLogoHome();
+              }
+            }}
+          >
             <img
               src={LOGO}
               alt="AIMantraas — Training Arena for Next Gen Builders"
